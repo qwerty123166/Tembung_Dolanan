@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#69c5f5">
+
+  <title>Cerita di Balik Lagu - Gundhul-Gundhul Pacul</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: url("../../assets/halaman1.png") center center / cover no-repeat fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 18px 40px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* KARTU UTAMA */
+    .canvas-card {
+      width: 100%;
+      padding: 34px 28px 30px;
+      position: relative;
+      background: #fffdf3;
+      border: 4px solid #3a2412;
+      border-radius: 26px;
+      box-shadow:
+        8px 8px 0 rgba(0, 0, 0, 0.22),
+        0 0 0 6px #fffdf3;
+      transform: rotate(-0.8deg);
+    }
+
+    /* Selotip */
+    .canvas-card::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      width: 90px;
+      height: 26px;
+      background: #ffe08a;
+      border: 3px solid #3a2412;
+      border-radius: 4px;
+      transform: translateX(-50%) rotate(2deg);
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.15);
+    }
+
+    /* JUDUL */
+    .canvas-card h1 {
+      color: #0f5d8f;
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.4;
+      text-align: center;
+      margin-bottom: 8px;
+      text-shadow: 2px 2px 0 rgba(124, 200, 245, 0.45);
+    }
+
+    .canvas-card .subtitle {
+      text-align: center;
+      color: #52738c;
+      font-size: 15px;
+      line-height: 1.6;
+      font-weight: 700;
+      margin-bottom: 26px;
+    }
+
+    /* BAGIAN MATERI */
+    .section-block {
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .section-block h2 {
+      display: inline-block;
+      font-size: 19px;
+      font-weight: 900;
+      color: #1f6fa8;
+      background: #eaf6ff;
+      border: 2px solid #1f6fa8;
+      border-radius: 10px;
+      padding: 7px 14px;
+      margin-bottom: 12px;
+    }
+
+    .section-block p {
+      font-size: 17px;
+      line-height: 1.7;
+      color: #3d3d3d;
+      margin-bottom: 12px;
+    }
+
+    .section-block p strong {
+      color: #0f5d8f;
+    }
+
+    /* LIRIK */
+    .lirik-box {
+      background: #f7fbff;
+      border: 2px dashed #1f6fa8;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+
+    .lirik-box p {
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 700;
+      color: #0f5d8f;
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    /* NILAI MORAL */
+    .nilai-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .nilai-item {
+      background: #fff8e1;
+      border: 2px solid #b8801a;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #6b4a08;
+      text-align: center;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.10);
+    }
+
+    /* CARA BERMAIN */
+    .cara-main {
+      counter-reset: langkah;
+      list-style: none;
+      padding: 0;
+    }
+
+    .cara-main li {
+      counter-increment: langkah;
+      position: relative;
+      padding: 10px 0 10px 40px;
+      font-size: 17px;
+      line-height: 1.7;
+      color: #3d3d3d;
+      border-bottom: 1px dashed rgba(31, 111, 168, 0.20);
+    }
+
+    .cara-main li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cara-main li::before {
+      content: counter(langkah);
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 28px;
+      height: 28px;
+      background: #1f6fa8;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* NAVIGASI */
+    .navigation {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-top: 32px;
+      transform: rotate(1deg);
+    }
+
+    .nav-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      border: 3px solid #3a2412;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.20);
+    }
+
+    .back-button {
+      color: #1f6fa8;
+      background: #ffffff;
+    }
+
+    .back-button:hover {
+      background: #7cc8f5;
+      color: #ffffff;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    .next-button {
+      color: #3a2412;
+      background: #ffbf33;
+    }
+
+    .next-button:hover {
+      background: #ffd95e;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    .nav-button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.15);
+    }
+
+    /* TAMPILAN HP */
+    @media (max-width: 480px) {
+      body {
+        padding: 25px 14px 30px;
+      }
+
+      .canvas-card {
+        padding: 26px 18px 22px;
+        border-width: 3px;
+        transform: none;
+      }
+
+      .canvas-card::before {
+        width: 70px;
+        height: 22px;
+        top: -12px;
+      }
+
+      .canvas-card h1 {
+        font-size: 25px;
+      }
+
+      .canvas-card .subtitle {
+        font-size: 14px;
+      }
+
+      .section-block h2 {
+        font-size: 18px;
+        padding: 6px 12px;
+      }
+
+      .section-block p,
+      .cara-main li {
+        font-size: 16px;
+      }
+
+      .lirik-box p {
+        font-size: 17px;
+      }
+
+      .nilai-item {
+        font-size: 15px;
+      }
+
+      .navigation {
+        flex-direction: column;
+        transform: none;
+      }
+
+      .nav-button {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <section class="canvas-card">
+
+      <h1>Cerita di Balik Lagu<br>Gundhul-Gundhul Pacul</h1>
+
+      <p class="subtitle">
+        Mengenal tembang dolanan dan makna kehidupan di dalamnya
+      </p>
+
+      <!-- SEJARAH -->
+      <div class="section-block">
+
+        <h2>📜 Sejarah Lagu</h2>
+
+        <p>
+          <strong>Gundhul-Gundhul Pacul</strong> adalah tembang dolanan
+          dari Jawa Tengah yang sangat populer. Lagu ini biasa
+          dinyanyikan anak-anak saat bermain bersama teman-temannya.
+        </p>
+
+        <p>
+          Lagu ini termasuk salah satu lagu dolanan Jawa yang
+          sarat akan nasihat. Ada yang menghubungkannya dengan
+          Sunan Kalijaga, salah satu Wali Songo yang berdakwah
+          lewat kesenian dan tembang.
+        </p>
+
+        <p>
+          Meskipun sederhana, Gundhul-Gundhul Pacul menyimpan
+          pesan tentang kepemimpinan, tanggung jawab, dan
+          sikap rendah hati yang perlu kita teladani.
+        </p>
+
+      </div>
+
+      <!-- LIRIK -->
+      <div class="section-block">
+
+        <h2>🎵 Lirik Lagu</h2>
+
+        <div class="lirik-box">
+          <p>
+            Gundhul-gundhul pacul cul<br>
+            Gembelengan<br>
+            Nyunggi-nyunggi wakul kul<br>
+            Gembelengan<br>
+            Wakul ngglimpang segané dadi sak latar<br>
+            Wakul ngglimpang segané dadi sak latar
+          </p>
+        </div>
+
+        <p>
+          Lagu ini dinyanyikan dengan riang saat bermain.
+          Anak-anak biasanya menyanyikannya sambil bergerak
+          atau bertepuk tangan mengikuti irama tembang.
+        </p>
+
+      </div>
+
+      <!-- MAKNA -->
+      <div class="section-block">
+
+        <h2>💎 Makna Lagu</h2>
+
+        <p>
+          Lagu Gundhul-Gundhul Pacul memiliki makna
+          yang dalam tentang kehidupan.
+        </p>
+
+        <p>
+          Kata <strong>gundhul</strong> berarti kepala yang tidak
+          memakai tutup, yang menggambarkan kesederhanaan.
+          <strong>Pacul</strong> adalah alat pertanian yang melambangkan
+          pekerjaan dan tanggung jawab.
+        </p>
+
+        <p>
+          <strong>Nyunggi wakul</strong> artinya membawa bakul di atas kepala.
+          Bakul berisi nasi itu melambangkan amanah atau kepercayaan
+          yang harus dijaga dengan baik.
+        </p>
+
+        <p>
+          <strong>Gembelengan</strong> berarti sombong atau kurang hati-hati.
+          Ketika seseorang sombong, amanah yang dipegangnya bisa
+          jatuh dan berantakan. Itulah yang digambarkan dengan
+          <strong>wakul ngglimpang segané dadi sak latar</strong>.
+        </p>
+
+        <p>
+          Jadi, pesan dari lagu ini adalah kita harus menjadi
+          orang yang rendah hati, bertanggung jawab, dan tidak
+          sombong ketika diberi kepercayaan.
+        </p>
+
+      </div>
+
+      <!-- NILAI MORAL -->
+      <div class="section-block">
+
+        <h2>🌟 Nilai Baik dalam Lagu</h2>
+
+        <div class="nilai-grid">
+          <div class="nilai-item">🙏 Rendah Hati</div>
+          <div class="nilai-item">💬 Kejujuran</div>
+          <div class="nilai-item">🧘 Kesabaran</div>
+          <div class="nilai-item">💡 Tanggung Jawab</div>
+          <div class="nilai-item">🤝 Kerja Sama</div>
+          <div class="nilai-item">🌾 Gotong Royong</div>
+          <div class="nilai-item">😊 Saling Menghargai</div>
+        </div>
+
+        <p style="margin-top: 14px;">
+          Dari lagu ini kita belajar untuk tidak sombong,
+          menjaga kepercayaan yang diberikan, serta
+          saling menghargai dan bekerja sama dengan teman.
+        </p>
+
+      </div>
+
+      <!-- CARA BERMAIN -->
+      <div class="section-block">
+
+        <h2>🎮 Cara Melantunkan</h2>
+
+        <p>
+          Yuk, melantunkan tembang Gundhul-Gundhul Pacul
+          bersama teman-teman! Ikuti langkah-langkah berikut.
+        </p>
+
+        <ol class="cara-main">
+
+          <li>
+            Semua anak berkumpul dan duduk atau berdiri
+            membentuk lingkaran.
+          </li>
+
+          <li>
+            Tentukan siapa yang akan memimpin nyanyian
+            atau semua menyanyi bersama-sama.
+          </li>
+
+          <li>
+            Mulailah menyanyikan lagu Gundhul-Gundhul Pacul
+            dengan riang dan semangat.
+          </li>
+
+          <li>
+            Saat menyanyi, anak-anak dapat bertepuk tangan
+            atau bergerak mengikuti irama lagu.
+          </li>
+
+          <li>
+            Nyanyikan baris demi baris dengan suara lantang
+            dan kompak bersama teman-teman.
+          </li>
+
+          <li>
+            Ulangi lagu beberapa kali agar semakin hafal
+            dan menyenangkan.
+          </li>
+
+          <li>
+            Setelah selesai, ajak teman-teman berdiskusi
+            tentang makna lagu yang baru dinyanyikan.
+          </li>
+
+          <li>
+            Ceritakan juga pesan tentang rendah hati dan
+            tanggung jawab yang ada dalam lagu ini.
+          </li>
+
+        </ol>
+
+      </div>
+
+      <!-- PENUTUP -->
+      <div class="section-block" style="margin-bottom: 0;">
+
+        <p style="font-style: italic; color: #52738c;">
+          Hebat! Sekarang kita sudah mengenal lagu
+          Gundhul-Gundhul Pacul. Mari kita jaga tembang
+          dolanan dan budaya Indonesia agar tetap
+          dikenal oleh generasi berikutnya.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- NAVIGASI -->
+    <nav class="navigation">
+
+      <a href="lagu.html" class="nav-button back-button">
+        ← Kembali ke Lagu
+      </a>
+
+      <a href="../engine3/ceritakankembali.html" class="nav-button next-button">
+        Lanjut ke Cerita Kembali →
+      </a>
+
+    </nav>
+
+  </main>
+
+</body>
+</html>
