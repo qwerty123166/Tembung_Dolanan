@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#69c5f5">
 
-  <title>Mengenal Lagu - Gundhul-Gundhul Pacul</title>
+  <title>Mengenal Tembang Dolanan - Gundhul-Gundhul Pacul</title>
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -256,15 +256,15 @@
     <!-- ===== CARD KANVAS ===== -->
     <section class="canvas-card">
 
-      <h1>Mengenal Lagu<br>Gundhul-Gundhul Pacul</h1>
-      <p class="subtitle">Tekan tombol di bawah untuk mendengarkan lagu</p>
+      <h1>Mengenal Tembang Dolanan<br>Gundhul-Gundhul Pacul</h1>
+      <p class="subtitle">Tekan tombol di bawah untuk mendengarkan Tembang Dolanan</p>
 
       <!-- TOMBOL PLAY / PAUSE -->
       <button
         id="playButton"
         class="play-button"
         type="button"
-        aria-label="Putar lagu Gundhul-Gundhul Pacul"
+        aria-label="Putar Tembang Dolanan Gundhul-Gundhul Pacul"
         aria-pressed="false">
 
         <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -312,8 +312,8 @@
       const button = document.getElementById('playButton');
       const status = document.getElementById('status');
 
-      const labelPlay  = 'Putar lagu Gundhul-Gundhul Pacul';
-      const labelPause = 'Jeda lagu Gundhul-Gundhul Pacul';
+      const labelPlay  = 'Putar Tembang Dolanan Gundhul-Gundhul Pacul';
+      const labelPause = 'Jeda Tembang Dolanan Gundhul-Gundhul Pacul';
 
       let player = null;
       let isPlaying = false;
@@ -339,13 +339,13 @@
             'onStateChange': function (event) {
               if (event.data === 1) {
                 setPlayingUI(true);
-                showStatus('Sedang memutar lagu…');
+                showStatus('Sedang memutar Tembang Dolanan…');
               } else if (event.data === 2) {
                 setPlayingUI(false);
                 showStatus('Dijeda');
               } else if (event.data === 0) {
                 setPlayingUI(false);
-                showStatus('Lagu selesai');
+                showStatus('Tembang Dolanan selesai');
               } else if (event.data === 3) {
                 showStatus('Memuat audio…');
               }
