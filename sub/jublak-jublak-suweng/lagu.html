@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#69c5f5">
 
-  <title>Mengenal Tembung Dolanan - Cublak-Cublak Suweng</title>
+  <title>Mengenal Tembang Dolanan - Cublak-Cublak Suweng</title>
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -256,15 +256,15 @@
     <!-- ===== CARD KANVAS ===== -->
     <section class="canvas-card">
 
-      <h1>Mengenal Tembung Dolanan<br>Cublak-Cublak Suweng</h1>
-      <p class="subtitle">Tekan tombol di bawah untuk mendengarkan Tembung Dolanan</p>
+      <h1>Mengenal Tembang Dolanan<br>Cublak-Cublak Suweng</h1>
+      <p class="subtitle">Tekan tombol di bawah untuk mendengarkan Tembang Dolanan</p>
 
       <!-- TOMBOL PLAY / PAUSE -->
       <button
         id="playButton"
         class="play-button"
         type="button"
-        aria-label="Putar Tembung Dolanan Cublak-Cublak Suweng"
+        aria-label="Putar Tembang Dolanan Cublak-Cublak Suweng"
         aria-pressed="false">
 
         <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -312,8 +312,8 @@
       const button = document.getElementById('playButton');
       const status = document.getElementById('status');
 
-      const labelPlay  = 'Putar Tembung Dolanan Cublak-Cublak Suweng';
-      const labelPause = 'Jeda Tembung Dolanan Cublak-Cublak Suweng';
+      const labelPlay  = 'Putar Tembang Dolanan Cublak-Cublak Suweng';
+      const labelPause = 'Jeda Tembang Dolanan Cublak-Cublak Suweng';
 
       let player = null;
       let isPlaying = false;
@@ -339,13 +339,13 @@
             'onStateChange': function (event) {
               if (event.data === 1) {
                 setPlayingUI(true);
-                showStatus('Sedang memutar Tembung Dolanan…');
+                showStatus('Sedang memutar Tembang Dolanan…');
               } else if (event.data === 2) {
                 setPlayingUI(false);
                 showStatus('Dijeda');
               } else if (event.data === 0) {
                 setPlayingUI(false);
-                showStatus('Tembung Dolanan selesai');
+                showStatus('Tembang Dolanan selesai');
               } else if (event.data === 3) {
                 showStatus('Memuat audio…');
               }
